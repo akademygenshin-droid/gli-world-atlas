@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1b211e"><meta name="description" content="Интерактивный цифровой атлас города Гли, Эра Угасания. Карта мира и интерактивные планы Старого дома.">
 <title>ГЛИ — Атлас Эры Угасания</title>
-<link rel="stylesheet" href="style.css?v=1.1.2"><script defer src="src/data.js?v=1.1.2"></script><script defer src="src/art.js?v=1.1.2"></script><script defer src="src/app.js?v=1.1.2"></script>
+<link rel="stylesheet" href="style.css?v=1.2.0"><script defer src="src/data.js?v=1.2.0"></script><script defer src="src/art.js?v=1.2.0"></script><script defer src="src/app.js?v=1.2.0"></script>
 </head>
 <body>
 <header>
@@ -17,7 +17,7 @@
 <main id="atlas">
  <aside id="sidebar">
   <div class="sidebar-head"><div class="sidebar-headline"><span class="eyebrow">КАРТОГРАФИЯ • ГЛИ</span><button id="sidebarClose" class="close" aria-label="Закрыть панель">×</button></div><h1>Граница миров</h1><p>Город и его окрестности</p></div>
-  <div class="search"><span>⌕</span><input id="search" type="search" placeholder="Найти локацию…" aria-label="Поиск локаций" autocomplete="off"></div><div id="searchResults" hidden></div>
+  <div class="search"><span>⌕</span><input id="search" type="search" placeholder="Найти локацию…" aria-label="Поиск локаций" autocomplete="off"></div><div id="searchResults" role="region" aria-label="Результаты поиска" hidden></div>
   <div id="layerSection">
    <button class="house-shortcut" data-floor="1"><span class="house-emblem">⌂</span><span><strong>Старый дом</strong><small>Открыть план здания</small></span><span class="chevron">›</span></button>
    <h2>Слои карты</h2><div id="layers"></div>
@@ -30,8 +30,8 @@
  <button id="drawerBackdrop" hidden aria-label="Закрыть боковую панель"></button>
  <section id="mapframe" aria-label="Интерактивная карта">
   <div class="map-title"><span class="eyebrow" id="mapKicker">КАРТА ГОРОДА И ОКРЕСТНОСТЕЙ</span><h2 id="mapHeading">Гли</h2><span id="mapSub">Эра Угасания · условный масштаб</span></div>
-  <div class="map-tools"><button id="layerToggle" aria-label="Найти локацию или выбрать слой" title="Поиск и слои">⌕ <span>Слои</span></button><button id="original" title="Переключить исходную карту">Исходник</button><button id="dayNight" title="Дневное / ночное освещение" aria-label="Переключить освещение">☾</button><button id="reset" title="Общий вид" aria-label="Общий вид">⌂</button></div>
-  <div id="viewport" tabindex="0" aria-label="Перемещайте карту мышью или касанием. Масштабируйте колесом или двумя пальцами."><div id="world"><canvas id="artCanvas" aria-hidden="true"></canvas><img id="sourceMap" src="assets/canonical-map.jpg" alt="Исходная каноническая карта Гли" hidden><canvas id="overlayCanvas" aria-hidden="true"></canvas><div id="markers"></div></div></div>
+  <div class="map-tools"><button id="layerToggle" aria-label="Найти локацию или выбрать слой" title="Поиск и слои">⌕ <span>Поиск</span></button><button id="original" title="Переключить исходную карту">Исходник</button><button id="dayNight" title="Дневное / ночное освещение" aria-label="Переключить освещение">☾</button><button id="reset" title="Общий вид" aria-label="Общий вид">⌂</button></div>
+  <div id="viewport" tabindex="0" aria-label="Перемещайте карту мышью или касанием. Масштабируйте колесом или двумя пальцами."><div id="world"><canvas id="artCanvas" aria-hidden="true"></canvas><img id="sourceMap" src="assets/canonical-map.jpg" width="690" height="590" decoding="async" alt="Исходная каноническая карта Гли" hidden><canvas id="overlayCanvas" aria-hidden="true"></canvas><div id="markers"></div></div></div>
   <div class="compass" aria-hidden="true"><span>С</span><b>✧</b><span>Ю</span></div>
   <div class="zoom"><button id="plus" aria-label="Приблизить">＋</button><span id="zoomVal">100%</span><button id="minus" aria-label="Отдалить">−</button></div>
   <div class="map-bottom"><span>Перетаскивайте карту · масштабируйте жестом или колесом</span><span id="viewMode">Художественная интерпретация</span></div>
