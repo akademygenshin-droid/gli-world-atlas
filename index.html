@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b211e"><meta name="description" content="Интерактивный цифровой атлас города Гли, Эра Угасания. Карта мира и интерактивные планы Старого дома.">
+<title>ГЛИ — Атлас Эры Угасания</title>
+<link rel="stylesheet" href="style.css"><script defer src="src/data.js"></script><script defer src="src/art.js"></script><script defer src="src/app.js"></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="#atlas" aria-label="На главную карту"><span class="seal">✧</span><span><b>ГЛИ</b><small>АТЛАС ЭРЫ УГАСАНИЯ</small></span></a>
+ <nav id="nav" aria-label="Разделы атласа">
+  <button data-page="atlas" class="selected">Атлас</button><button class="nav-house" data-floor="1"><span>⌂</span> Старый дом</button><button data-page="locations">Локации</button><button data-page="organizations">Организации</button><button data-page="chronicle">Хроника</button><button data-page="guide">Справочник</button><button data-page="sources">Источники</button>
+ </nav>
+ <div class="era"><span class="light"></span> 1990 год <small>Два года после падения стен</small></div>
+</header>
+<main id="atlas">
+ <aside id="sidebar">
+  <div class="sidebar-head"><div class="sidebar-headline"><span class="eyebrow">КАРТОГРАФИЯ • ГЛИ</span><button id="sidebarClose" class="close" aria-label="Закрыть панель">×</button></div><h1>Граница миров</h1><p>Город и его окрестности</p></div>
+  <div class="search"><span>⌕</span><input id="search" type="search" placeholder="Найти локацию…" aria-label="Поиск локаций" autocomplete="off"></div><div id="searchResults" hidden></div>
+  <div id="layerSection">
+   <button class="house-shortcut" data-floor="1"><span class="house-emblem">⌂</span><span><strong>Старый дом</strong><small>Открыть план здания</small></span><span class="chevron">›</span></button>
+   <h2>Слои карты</h2><div id="layers"></div>
+  </div>
+  <div id="floorSection" hidden>
+   <h2>Этажи Старого дома</h2><div id="floorButtons"><button data-floor="1">Первый</button><button data-floor="2">Второй</button><button data-floor="0">Подвал</button></div><h2>Помещения</h2><div id="roomList"></div>
+  </div>
+  <div class="sidebar-foot"><span>◈</span><p>Координаты перенесены приблизительно с исходной карты. Архитектурные детали условны.</p></div>
+ </aside>
+ <button id="drawerBackdrop" hidden aria-label="Закрыть боковую панель"></button>
+ <section id="mapframe" aria-label="Интерактивная карта">
+  <div class="map-title"><span class="eyebrow" id="mapKicker">КАРТА ГОРОДА И ОКРЕСТНОСТЕЙ</span><h2 id="mapHeading">Гли</h2><span id="mapSub">Эра Угасания · условный масштаб</span></div>
+  <div class="map-tools"><button id="layerToggle" aria-label="Найти локацию или выбрать слой" title="Поиск и слои">⌕ <span>Слои</span></button><button id="original" title="Переключить исходную карту">Исходник</button><button id="dayNight" title="Дневное / ночное освещение" aria-label="Переключить освещение">☾</button><button id="reset" title="Общий вид" aria-label="Общий вид">⌂</button></div>
+  <div id="viewport" tabindex="0" aria-label="Перемещайте карту мышью или касанием. Масштабируйте колесом или двумя пальцами."><div id="world"><canvas id="artCanvas" aria-hidden="true"></canvas><img id="sourceMap" src="assets/canonical-map.jpg" alt="Исходная каноническая карта Гли" hidden><canvas id="overlayCanvas" aria-hidden="true"></canvas><div id="markers"></div></div></div>
+  <div class="compass" aria-hidden="true"><span>С</span><b>✧</b><span>Ю</span></div>
+  <div class="zoom"><button id="plus" aria-label="Приблизить">＋</button><span id="zoomVal">100%</span><button id="minus" aria-label="Отдалить">−</button></div>
+  <div class="map-bottom"><span>Перетаскивайте карту · масштабируйте жестом или колесом</span><span id="viewMode">Художественная интерпретация</span></div>
+  <div id="floorToolbar" hidden><button id="backMap">‹ К карте Гли</button><div id="quickFloors" aria-label="Этажи"><button data-floor="1">I этаж</button><button data-floor="2">II этаж</button><button data-floor="0">Подвал</button></div><button id="shareFloor" data-share aria-label="Скопировать ссылку на план">Поделиться</button></div>
+  <button id="houseMapShortcut" data-floor="1" class="primary">⌂  Войти в Старый дом</button>
+  <aside id="detail" hidden aria-live="polite"></aside>
+ </section>
+</main>
+<section id="libraryPage" hidden><div id="pageContent"></div></section>
+<div id="mobileMore" hidden><button data-page="organizations">Организации</button><button data-page="chronicle">Хроника</button><button data-page="guide">Справочник</button><button data-page="sources">Источники</button></div>
+<div id="mobileNav" aria-label="Мобильная навигация"><button data-page="atlas" class="selected"><b>◈</b><span>Атлас</span></button><button data-floor="1" class="nav-house"><b>⌂</b><span>Старый дом</span></button><button data-page="locations"><b>⌕</b><span>Локации</span></button><button id="moreToggle" aria-expanded="false"><b>···</b><span>Ещё</span></button></div>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
